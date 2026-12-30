@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 859: Positive Natural Density of Divisor-Sum Sets'
+  description: Lean 4 formalization of the textbook result (Erdos859.erdos_859.variants.positive_density)
+    proving that for every natural number t, the set of natural numbers admitting
+    t as a sum of distinct divisors has strictly positive natural density (in fact,
+    positive rational density as a finite union of principal ideals modulo an LCM,
+    up to {0}).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B05
+  - 11A25
+sources:
+- title: Erdős Problem 859 — Divisor Sum Sets (Problem Statement & Variants)
+  authors:
+  - Thomas Bloom (maintainer, erdosproblems.com)
+  location: https://www.erdosproblems.com/859
+  type: other
+  relationship: independently-proves
+  note: Elementary textbook sanity check showing that DivisorSumSet t has strictly positive natural density for every natural number t.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/859.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/396d968fe715ffe591a5a9f56aee64d9e98fbf2f/FormalConjectures/ErdosProblems/859.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos859.erdos_859.variants.positive_density (textbook sanity check for Erdős Problem 859).'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/396d968fe715ffe591a5a9f56aee64d9e98fbf2f/FormalConjectures/ErdosProblems/859.lean
+  relationship: adapts
+  note: Adapted Erdos859.erdos_859.variants.positive_density from upstream commit
+    396d968fe715ffe591a5a9f56aee64d9e98fbf2f.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos859.erdos_859.variants.positive_density
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos859
+  statements:
+  - name: erdos_859.variants.positive_density
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/859.lean at
+      commit 396d968fe715ffe591a5a9f56aee64d9e98fbf2f.
